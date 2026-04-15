@@ -1,0 +1,403 @@
+/* =========================================
+   متغيرات الألوان والتصميم
+========================================= */
+:root {
+    --bg-dark: #07080a;
+    --primary-color: #7b2cbf;      
+    --accent-color: #00f5ff;       
+    --text-main: #ffffff;
+    --text-muted: #abb8c3;
+    --card-bg: rgba(20, 25, 40, 0.7);
+    --whatsapp-green: #25d366;
+}
+
+/* =========================================
+   Reset & Mobile Container Framing
+========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: #000; /* Dark canvas behind the mobile frame */
+    font-family: 'Cairo', sans-serif;
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    /* Hide desktop scrollbars */
+    overflow: hidden; 
+}
+
+/* This creates the "100% Mobile App" look even on Desktop */
+.mobile-app {
+    width: 100%;
+    max-width: 450px; 
+    height: 100%;
+    background-color: var(--bg-dark);
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    box-shadow: 0 0 40px rgba(123, 44, 191, 0.3);
+}
+
+/* Hide scrollbar for cleaner app look */
+.mobile-app::-webkit-scrollbar { display: none; }
+.mobile-app { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* =========================================
+   Floating WhatsApp
+========================================= */
+.floating-wa {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--whatsapp-green);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.1rem;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    animation: waPulse 2s infinite;
+    position: fixed; /* Keep it fixed to the screen */
+    max-width: 410px; /* Constrain inside mobile app width if on desktop */
+}
+
+@keyframes waPulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* =========================================
+   Sections (Snap points)
+========================================= */
+.section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px 20px;
+    position: relative;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-header h2 { font-size: 2rem; line-height: 1.2; }
+.section-header p { color: var(--accent-color); margin-top: 10px; font-weight: 600;}
+
+.highlight {
+    background: -webkit-linear-gradient(45deg, #b356ff, var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* =========================================
+   Hero Section
+========================================= */
+.hero {
+    background: radial-gradient(circle at 50% -20%, rgba(123, 44, 191, 0.4), var(--bg-dark) 70%);
+    text-align: center;
+}
+
+.light-beam {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 200px; height: 100%;
+    background: linear-gradient(180deg, rgba(0,245,255,0.1) 0%, transparent 80%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.badge {
+    background: rgba(0, 245, 255, 0.15);
+    border: 1px solid var(--accent-color);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+.main-title {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    line-height: 1.1;
+    text-shadow: 0px 4px 20px rgba(123, 44, 191, 0.5);
+}
+
+.hero-image-wrapper {
+    margin: 10px 0 25px 0;
+    width: 240px;
+    height: 240px;
+    background: #ffffff; /* أعادت الخلفية البيضاء لتندمج مع لون الصورة بالضبط */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 0 40px rgba(0, 245, 255, 0.6), inset 0 0 20px rgba(123, 44, 191, 0.2);
+    animation: floatImage 4s ease-in-out infinite;
+}
+
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ليملأ الدائرة من كل الجوانب */
+    transform: scale(1.15); /* تكبير بسيط لاقتطاع أي حواف غير مرغوبة من الصورة */
+}
+
+@keyframes floatImage {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px) scale(1.02); }
+}
+
+.hero-desc {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    color: #fff;
+    padding: 16px 30px;
+    border-radius: 30px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-decoration: none;
+    border: none;
+    box-shadow: 0 5px 20px rgba(0, 245, 255, 0.3);
+    text-align: center;
+    width: 100%;
+    max-width: 320px;
+}
+
+.pulse { animation: primaryPulse 2s infinite; }
+@keyframes primaryPulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 245, 255, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(0, 245, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 245, 255, 0); }
+}
+
+.swipe-hint {
+    position: absolute;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    animation: bounce 2s infinite;
+}
+
+.swipe-arrow { font-size: 1.5rem; color: var(--accent-color); }
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(10px); }
+    60% { transform: translateY(5px); }
+}
+
+/* =========================================
+   Swiper: Cards Effect
+========================================= */
+.problemSwiper {
+    width: 100%;
+    height: 380px; 
+    padding-bottom: 40px; 
+}
+
+.card-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.card-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px var(--primary-color));
+}
+
+.card-slide h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--accent-color); }
+.card-slide p { font-size: 1rem; color: var(--text-main); line-height: 1.7; }
+
+/* =========================================
+   Interactive Science
+========================================= */
+.science {
+    background: #030406;
+}
+
+.dna-container {
+    width: 100%;
+    height: 250px;
+    background: #0a0c12;
+    border: 2px dashed rgba(123, 44, 191, 0.4);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sci-title {
+    position: absolute;
+    bottom: 10px;
+    font-size: 1.2rem;
+    color: var(--text-muted);           
+    opacity: 0.3;
+}
+
+.dna-item {
+    position: absolute;
+    font-size: 3rem;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: drift 3s infinite alternate ease-in-out;
+}
+
+@keyframes drift {
+    from { transform: translateY(0px) rotate(0deg); }
+    to { transform: translateY(15px) rotate(10deg); }
+}
+
+.uvc-beam {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 0;
+    background: linear-gradient(180deg, rgba(0, 245, 255, 0.8) 0%, rgba(123, 44, 191, 0.8) 100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 2;
+    box-shadow: 0 0 40px rgba(0, 245, 255, 0.8);
+}
+
+.sci-text { text-align: center; }
+.sci-text p { font-size: 1.1rem; margin-bottom: 20px; }
+
+.interactive-btn {
+    background: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.interactive-btn:active {
+    background: var(--accent-color);
+    color: #000;
+}
+
+/* =========================================
+   Features Standard Swiper 
+========================================= */
+.featureSwiper {
+    width: 100%;
+    padding-bottom: 50px;
+}
+
+.feature-slide {
+    background: linear-gradient(180deg, var(--card-bg) 0%, rgba(5,6,8,1) 100%);
+    border: 1px solid rgba(123, 44, 191, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.feature-slide .feature-icon {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+.feature-slide h3 {
+    margin-bottom: 10px;
+}
+
+.feature-slide p {
+    color: var(--text-muted);
+}
+
+/* =========================================
+   Final CTA
+========================================= */
+.final-cta {
+    background: radial-gradient(circle at bottom, rgba(123, 44, 191, 0.3), var(--bg-dark));
+    text-align: center;
+    justify-content: center;
+}
+
+.cta-card {
+    background: var(--card-bg);
+    padding: 40px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 245, 255, 0.2);
+}
+
+.cta-card h2 { font-size: 2.2rem; margin-bottom: 10px; }
+
+.big-price {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #ffda00; /* الذهبي للتسعير */
+    margin: 20px 0;
+    text-shadow: 0 0 15px rgba(255, 218, 0, 0.3);
+}
+
+.block-btn {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    border-radius: 12px;
+}
+
+.disclaimer {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Swiper Styling fixes */
+.swiper-pagination-bullet { background: var(--text-muted); }
+.swiper-pagination-bullet-active { background: var(--accent-color); }
